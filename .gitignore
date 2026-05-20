@@ -141,3 +141,14 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Project build outputs
+dist/
+dist-demo/
+
+# IDE
+.DS_Store
+.vscode
+
+# Test results
+test-results.xml

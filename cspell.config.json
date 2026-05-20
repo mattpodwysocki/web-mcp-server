@@ -1,0 +1,19 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "words": [
+    "bbox",
+    "isochrone",
+    "mapbox",
+    "tilequery",
+    "webmcp",
+    "modelcontext",
+    "lnglat"
+  ],
+  "ignorePaths": [
+    "node_modules",
+    "dist",
+    "dist-demo",
+    "package-lock.json"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "@mapbox/web-mcp-server",
+  "version": "0.1.0",
+  "description": "WebMCP tool registration for Mapbox GL JS — expose map interactions to AI agents in the browser",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "dev": "vite",
+    "build:lib": "tsc -p tsconfig.lib.json",
+    "build:demo": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint \"./src/**/*.ts\" \"./demo/**/*.ts\"",
+    "lint:fix": "eslint \"./src/**/*.ts\" \"./demo/**/*.ts\" --fix",
+    "format": "prettier --check \"./src/**/*.{ts,json}\" \"./demo/**/*.{ts,html}\"",
+    "format:fix": "prettier --write \"./src/**/*.{ts,json}\" \"./demo/**/*.{ts,html}\"",
+    "type-check": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "mapbox-gl": ">=3.0.0"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "trailingComma": "none"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.27.0",
+    "@types/mapbox-gl": "^3.4.1",
+    "eslint": "^9.0.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "eslint-plugin-unused-imports": "^4.2.0",
+    "globals": "^16.0.0",
+    "mapbox-gl": "^3.12.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.58.2",
+    "vite": "^6.3.5"
+  },
+  "license": "MIT"
+}
