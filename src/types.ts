@@ -56,7 +56,7 @@ export interface ModelContextProvider {
 
 declare global {
   interface Navigator {
-    modelContext?: ModelContextProvider;
+    modelContext: ModelContextProvider;
   }
   interface Window {
     __webmcp_tools?: ToolDescriptor[];

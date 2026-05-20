@@ -7,3 +7,6 @@
 - `navigator.modelContext` polyfill for dev/demo environments
 - Vite-based build (lib mode for npm, app mode for demo)
 - Demo page with live map and registered-tool sidebar
+- Integrate `@mcp-b/global` to replace custom polyfill with the MCP-B transport layer
+- Demo sidebar shows tools via `navigator.modelContextTesting`
+- Demo sidebar includes a copyable Claude system prompt for use with `chrome-devtools-mcp`

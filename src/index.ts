@@ -1,5 +1,4 @@
 import type { Map, Marker } from 'mapbox-gl';
-import { installPolyfill } from './polyfill.js';
 import {
   createFlyToTool,
   createAddMarkerTool,
@@ -10,12 +9,7 @@ import {
 } from './tools/index.js';
 import type { RegisterOptions, ToolDescriptor } from './types.js';
 
-export type {
-  ToolDescriptor,
-  RegisterOptions,
-  ModelContextProvider
-} from './types.js';
-export { installPolyfill } from './polyfill.js';
+export type { ToolDescriptor, RegisterOptions } from './types.js';
 export * from './tools/index.js';
 
 export interface RegisterMapboxToolsOptions {
@@ -49,9 +43,6 @@ export function registerMapboxTools(
   map: Map,
   options: RegisterMapboxToolsOptions = {}
 ): void {
-  // Ensure navigator.modelContext exists
-  installPolyfill();
-
   const { signal, tools: enabledTools } = options;
   const registerOptions: RegisterOptions = signal ? { signal } : {};
 

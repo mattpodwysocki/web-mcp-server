@@ -9,7 +9,9 @@
       "types": "./dist/index.d.ts"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "dev": "vite",
     "build:lib": "tsc -p tsconfig.lib.json",
@@ -30,6 +32,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.27.0",
+    "@mcp-b/global": "^2.3.2",
     "@types/mapbox-gl": "^3.4.1",
     "eslint": "^9.0.0",
     "eslint-config-prettier": "^10.1.8",
@@ -42,5 +45,8 @@
     "typescript-eslint": "^8.58.2",
     "vite": "^6.3.5"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "zod-to-json-schema": "^3.25.2"
+  }
 }

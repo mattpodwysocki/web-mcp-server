@@ -150,6 +150,50 @@
         font-size: 12px;
         padding: 24px;
       }
+
+      #prompt-section {
+        border-top: 1px solid #334155;
+        padding: 12px;
+        background: #0f172a;
+      }
+
+      #prompt-section h2 {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #64748b;
+        margin-bottom: 8px;
+      }
+
+      #prompt-section pre {
+        font-size: 10px;
+        color: #94a3b8;
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 6px;
+        padding: 8px;
+        white-space: pre-wrap;
+        line-height: 1.5;
+        max-height: 120px;
+        overflow-y: auto;
+      }
+
+      #copy-prompt {
+        margin-top: 8px;
+        width: 100%;
+        padding: 6px;
+        font-size: 11px;
+        font-weight: 500;
+        background: #1e40af;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      #copy-prompt:hover { background: #1d4ed8; }
+      #copy-prompt.copied { background: #166534; }
     </style>
   </head>
   <body>
@@ -162,9 +206,14 @@
       <div id="tools-list">
         <div class="empty-state">Loading tools…</div>
       </div>
+      <div id="prompt-section">
+        <h2>Claude System Prompt</h2>
+        <pre id="prompt-text"></pre>
+        <button id="copy-prompt">Copy prompt</button>
+      </div>
       <div id="status-bar">
         <span class="dot"></span>
-        <span id="status-text">Polyfill active — no browser extension detected</span>
+        <span id="status-text">MCP-B active — tools registered</span>
       </div>
     </aside>
     <script type="module" src="./main.ts"></script>
