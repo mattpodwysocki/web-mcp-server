@@ -179,6 +179,7 @@ git push && git push --tags
 
 We welcome contributions! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before submitting a pull request.
 
+- **[docs/design.md](./docs/design.md)** — Architecture and design rationale
 - **[CONTRIBUTING.md](./CONTRIBUTING.md)** — Getting started, PR process, quick reference
 - **[CLAUDE.md](./CLAUDE.md)** — Patterns and workflows for contributors using Claude Code
 - **[AGENTS.md](./AGENTS.md)** — Guide for other AI coding assistants

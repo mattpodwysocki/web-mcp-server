@@ -10,3 +10,4 @@
 - Integrate `@mcp-b/global` to replace custom polyfill with the MCP-B transport layer
 - Demo sidebar shows tools via `navigator.modelContextTesting`
 - Demo sidebar includes a copyable Claude system prompt for use with `chrome-devtools-mcp`
+- Add `docs/design.md` explaining the WebMCP + Mapbox GL JS architecture and design rationale
