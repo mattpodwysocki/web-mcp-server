@@ -31,6 +31,7 @@
     "trailingComma": "none"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^0.122.0",
     "@eslint/js": "^9.27.0",
     "@mcp-b/global": "^2.3.2",
     "@types/mapbox-gl": "^3.4.1",

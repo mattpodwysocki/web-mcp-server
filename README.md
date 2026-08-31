@@ -19,6 +19,8 @@ This is a **browser-side complement** to the [Mapbox MCP Server](https://github.
 - **Read the viewport** — query the current map center, zoom, and bounds with `get_viewport`
 - **Switch styles** — change the map style (streets, satellite, outdoors, etc.) with `set_style`
 - **Clear the map** — remove all markers with `clear_markers`
+- **Recall the trip** — read back every stop added so far with `list_markers`
+- **Frame the trip** — animate the camera to fit all current stops with `fit_bounds`
 
 ### How it works
 
@@ -59,7 +61,7 @@ const map = new mapboxgl.Map({
 
 map.on('load', () => {
   registerMapboxTools(map);
-  // navigator.modelContext now exposes 6 Mapbox tools to any connected AI agent
+  // navigator.modelContext now exposes 8 Mapbox tools to any connected AI agent
 });
 ```
 
@@ -111,17 +113,30 @@ Change the map style.
 |-----------|------|----------|-------------|
 | `style` | string | ✓ | Mapbox style shorthand (`streets`, `satellite`, `outdoors`, `light`, `dark`, `navigation-day`, `navigation-night`) or a full `mapbox://styles/...` URL |
 
+### `list_markers`
+
+Return every marker added so far, in order, as JSON (`{ longitude, latitude, label? }[]`). Read-only — lets an agent recall trip state across turns without re-deriving it.
+
+### `fit_bounds`
+
+Animate the camera to frame all current markers at once.
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `padding` | number | | Padding in pixels around the fitted bounds. Default: `60` |
+
 ## Combining with the Mapbox MCP Server
 
-These tools are designed to be used alongside the server-side [Mapbox MCP Server](https://github.com/mapbox/mcp-server). A typical agent flow:
+These tools are designed to be used alongside the server-side [Mapbox MCP Server](https://github.com/mapbox/mcp-server). A typical agent flow — planning a trip:
 
 1. Agent calls `search_and_geocode` (server-side MCP) → gets coordinates
 2. Agent calls `fly_to` (WebMCP) → map animates to the location
-3. Agent calls `get_directions` (server-side MCP) → gets a GeoJSON route
-4. Agent calls `show_route` (WebMCP) → route appears on the map
-5. Agent calls `add_marker` (WebMCP) → pins the destination
+3. Agent calls `add_marker` (WebMCP) → pins each stop as it's found
+4. Agent calls `get_directions` (server-side MCP) → gets a GeoJSON route
+5. Agent calls `show_route` (WebMCP) → route appears on the map
+6. Agent calls `fit_bounds` (WebMCP) → camera frames the whole trip
 
-## Demo
+## Demo: AI Trip Planner
 
 Clone the repo and run the local demo:
 
@@ -133,13 +148,20 @@ echo "VITE_MAPBOX_TOKEN=pk.your_token_here" > .env
 npm run dev
 ```
 
-The demo page shows a live Mapbox GL JS map with a sidebar listing the registered WebMCP tools. Open your browser console and call tools directly:
+The demo page is a live Mapbox GL JS map with a chat sidebar that plans a trip on the map in real time, plus an itinerary panel and an activity log that update live off every WebMCP tool call.
+
+**Chat is BYOK (bring your own key)**: paste an Anthropic API key into the chat panel and it drives the tools directly from your browser — the key is stored only in `localStorage` and sent straight to Anthropic, never to any server this project runs. This is demo-only wiring (`demo/chat.ts`); it isn't part of the published library.
+
+The demo also registers three demo-only data tools (`demo/data-tools.ts`) that call Mapbox's public Search Box and Directions REST APIs directly from the browser, using the same public token as the map — standing in for the "server-side MCP" half of the workflow above so the whole demo is self-contained. **These are never exported from `@mapbox/web-mcp-server`** — the published library only ever registers the map-control tools listed above.
+
+If you'd rather drive it via a WebMCP browser extension or Claude Desktop (no chat, no API key needed), the "Use with Claude Desktop instead" section at the bottom of the sidebar has a copyable system prompt for that flow. You can also call tools directly from the browser console:
 
 ```javascript
 // Test tools without a browser extension
-const tools = window.__webmcp_tools;
-const flyTo = tools.find(t => t.name === 'fly_to');
-await flyTo.execute({ longitude: 2.3522, latitude: 48.8566, zoom: 13 }, {});
+await navigator.modelContextTesting.executeTool(
+  'fly_to',
+  JSON.stringify({ longitude: 2.3522, latitude: 48.8566, zoom: 13 })
+);
 ```
 
 ## Development

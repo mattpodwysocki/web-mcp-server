@@ -5,11 +5,18 @@ import {
   createClearMarkersTool,
   createGetViewportTool,
   createShowRouteTool,
-  createSetStyleTool
+  createSetStyleTool,
+  createListMarkersTool,
+  createFitBoundsTool
 } from './tools/index.js';
-import type { RegisterOptions, ToolDescriptor } from './types.js';
+import type {
+  MapStop,
+  RegisterOptions,
+  ToolDescriptor,
+  ToolResponse
+} from './types.js';
 
-export type { ToolDescriptor, RegisterOptions } from './types.js';
+export type { ToolDescriptor, RegisterOptions, MapStop } from './types.js';
 export * from './tools/index.js';
 
 export interface RegisterMapboxToolsOptions {
@@ -27,7 +34,19 @@ export interface RegisterMapboxToolsOptions {
     | 'get_viewport'
     | 'show_route'
     | 'set_style'
+    | 'list_markers'
+    | 'fit_bounds'
   >;
+  /**
+   * Called after every tool call resolves, with the tool name, its input
+   * params, and its response. Useful for driving UI (e.g. an activity log
+   * or itinerary panel) off live tool calls.
+   */
+  onToolCall?: (
+    name: string,
+    params: Record<string, unknown>,
+    response: ToolResponse
+  ) => void;
 }
 
 /**
@@ -43,19 +62,22 @@ export function registerMapboxTools(
   map: Map,
   options: RegisterMapboxToolsOptions = {}
 ): void {
-  const { signal, tools: enabledTools } = options;
+  const { signal, tools: enabledTools, onToolCall } = options;
   const registerOptions: RegisterOptions = signal ? { signal } : {};
 
-  // Shared marker list for add_marker / clear_markers
+  // Shared marker/stop list for add_marker / clear_markers / list_markers / fit_bounds
   const markers: Marker[] = [];
+  const stops: MapStop[] = [];
 
   const allTools: ToolDescriptor[] = [
     createFlyToTool(map),
-    createAddMarkerTool(map, markers),
-    createClearMarkersTool(markers),
+    createAddMarkerTool(map, markers, stops),
+    createClearMarkersTool(markers, stops),
     createGetViewportTool(map),
     createShowRouteTool(map),
-    createSetStyleTool(map)
+    createSetStyleTool(map),
+    createListMarkersTool(stops),
+    createFitBoundsTool(map, stops)
   ];
 
   type ToolName = NonNullable<RegisterMapboxToolsOptions['tools']>[number];
@@ -64,6 +86,24 @@ export function registerMapboxTools(
     : allTools;
 
   for (const tool of toolsToRegister) {
-    navigator.modelContext!.registerTool(tool, registerOptions);
+    const execute = tool.execute.bind(tool);
+    const wrappedTool: ToolDescriptor = onToolCall
+      ? {
+          ...tool,
+          execute(params, agent) {
+            const result = execute(params, agent);
+            if (result instanceof Promise) {
+              return result.then((response) => {
+                onToolCall(tool.name, params, response);
+                return response;
+              });
+            }
+            onToolCall(tool.name, params, result);
+            return result;
+          }
+        }
+      : tool;
+
+    navigator.modelContext!.registerTool(wrappedTool, registerOptions);
   }
 }

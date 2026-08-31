@@ -1,9 +1,10 @@
 import mapboxgl, { type Map, type Marker } from 'mapbox-gl';
-import type { ToolDescriptor, ToolResponse } from '../../types.js';
+import type { MapStop, ToolDescriptor, ToolResponse } from '../../types.js';
 
 export function createAddMarkerTool(
   map: Map,
-  markers: Marker[]
+  markers: Marker[],
+  stops: MapStop[]
 ): ToolDescriptor {
   return {
     name: 'add_marker',
@@ -43,6 +44,7 @@ export function createAddMarkerTool(
       }
       marker.addTo(map);
       markers.push(marker);
+      stops.push({ longitude: lng, latitude: lat, label });
 
       return {
         content: [

@@ -50,6 +50,12 @@ export interface RegisterOptions {
   signal?: AbortSignal;
 }
 
+export interface MapStop {
+  longitude: number;
+  latitude: number;
+  label?: string;
+}
+
 export interface ModelContextProvider {
   registerTool(tool: ToolDescriptor, options?: RegisterOptions): void;
 }

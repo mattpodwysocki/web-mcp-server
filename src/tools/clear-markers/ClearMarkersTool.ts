@@ -1,7 +1,10 @@
 import type { Marker } from 'mapbox-gl';
-import type { ToolDescriptor, ToolResponse } from '../../types.js';
+import type { MapStop, ToolDescriptor, ToolResponse } from '../../types.js';
 
-export function createClearMarkersTool(markers: Marker[]): ToolDescriptor {
+export function createClearMarkersTool(
+  markers: Marker[],
+  stops: MapStop[]
+): ToolDescriptor {
   return {
     name: 'clear_markers',
     description:
@@ -20,6 +23,7 @@ export function createClearMarkersTool(markers: Marker[]): ToolDescriptor {
       const count = markers.length;
       markers.forEach((m) => m.remove());
       markers.splice(0, markers.length);
+      stops.splice(0, stops.length);
 
       return {
         content: [
