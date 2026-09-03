@@ -4,6 +4,8 @@
 
 Browser library implementing [WebMCP](https://github.com/webmachinelearning/webmcp) tool registration for Mapbox GL JS.
 
+**WebMCP Challenge submission** ("AI Trip Planner"): [live demo](https://web-mcp-server.vercel.app) · [demo video](https://youtu.be/wMeh7FtP8Ew) · [Devpost entry](https://devpost.com/software/mapbox-ai-trip-planner)
+
 ## Bring AI Agent Control to Your Mapbox Map
 
 The Mapbox WebMCP Server lets AI agents running in the browser control a live Mapbox GL JS map directly — flying the camera, dropping markers, drawing routes, and switching styles — all through structured, typed tool calls rather than DOM scraping.
